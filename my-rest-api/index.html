@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+</head>
+<body>
+    <h1>My Tasks</h1>
+    <div id="tasks">Loading...</div>
+
+    <script>
+        fetch('http://127.0.0.1:5000/tasks')
+            .then(response => response.json())
+            .then(tasks => {
+                let html = '';
+                tasks.forEach(task => {
+                    html += `<p><b>${task.title}</b> - ${task.done ? 'Done' : 'Pending'}</p>`;
+                });
+                document.getElementById('tasks').innerHTML = html;
+            })
+            .catch(error => {
+                document.getElementById('tasks').innerHTML = 'Error loading tasks';
+            });
+    </script>
+</body>
+</html>
